@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather Forecast Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container">
+        <header class="header">
+            <div class="logo">
+                <i class="fa-solid fa-cloud-sun"></i> Weather Forecast
+            </div>
+            <div class="search-box">
+                <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                <input type="text" id="city-input" placeholder="Nhập tên thành phố (vd: Hanoi, Tokyo...)" autocomplete="off">
+                <button id="search-btn">Tìm kiếm</button>
+            </div>
+        </header>
+
+        <main class="main-layout">
+            <section class="current-weather-card">
+                <div class="card-header">
+                    <h2 id="location-name">Ho Chi Minh City, VN</h2>
+                    <span id="current-time">11:15 AM</span>
+                </div>
+                <div class="weather-main">
+                    <img id="weather-icon" src="https://openweathermap.org/img/wn/03d@4x.png" alt="Weather Icon">
+                    <div class="temp-container">
+                        <span id="temperature">34</span><span class="unit">°C</span>
+                    </div>
+                </div>
+                <div class="weather-desc">
+                    <p id="weather-condition">Mây rải rác</p>
+                    <p id="feels-like">Cảm giác như: 41°C</p>
+                </div>
+            </section>
+
+            <section class="details-hourly-container">
+                <div class="metrics-grid">
+                    <div class="metric-item">
+                        <div class="metric-icon"><i class="fa-solid fa-wind"></i></div>
+                        <div class="metric-info">
+                            <p class="metric-label">Tốc độ gió</p>
+                            <p class="metric-value" id="wind-speed">4 m/s SW</p>
+                        </div>
+                    </div>
+                    <div class="metric-item">
+                        <div class="metric-icon"><i class="fa-solid fa-droplet"></i></div>
+                        <div class="metric-info">
+                            <p class="metric-label">Độ ẩm</p>
+                            <p class="metric-value" id="humidity">65%</p>
+                        </div>
+                    </div>
+                    <div class="metric-item">
+                        <div class="metric-icon"><i class="fa-solid fa-eye"></i></div>
+                        <div class="metric-info">
+                            <p class="metric-label">Tầm nhìn</p>
+                            <p class="metric-value" id="visibility">10 km</p>
+                        </div>
+                    </div>
+                    <div class="metric-item">
+                        <div class="metric-icon"><i class="fa-solid fa-gauge"></i></div>
+                        <div class="metric-info">
+                            <p class="metric-label">Áp suất</p>
+                            <p class="metric-value" id="pressure">1011 hPa</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="hourly-forecast-card">
+                    <h3>Dự báo các giờ tới (Hôm nay)</h3>
+                    <div class="hourly-list" id="hourly-list">
+                        <div class="hourly-item">
+                            <p class="hourly-time">12 p.m</p>
+                            <img src="https://openweathermap.org/img/wn/01d.png" alt="icon">
+                            <p class="hourly-temp">34°C</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="fetchAPI_OpenWeatherMap.js"></script>
+</body>
+</html>

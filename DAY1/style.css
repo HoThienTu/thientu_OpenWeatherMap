@@ -1,0 +1,330 @@
+/* Reset CSS cơ bản */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #1f4068, #162447, #0f1a1c);
+    background-size: cover;
+    color: #050303;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+/* Khung chứa ứng dụng chính */
+.container {
+    width: 100%;
+    max-width: 1200px;
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 24px;
+    padding: 30px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+}
+
+/* Thanh Header điều hướng và Tìm kiếm */
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.logo {
+    font-size: 1.5rem;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    letter-spacing: 0.5px;
+}
+
+.logo i {
+    color: #00adb5;
+}
+
+.search-box {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-grow: 0.5;
+    max-width: 500px;
+}
+
+.search-icon {
+    position: absolute;
+    left: 15px;
+    color: rgba(255, 255, 255, 0.6);
+}
+
+.search-box input {
+    width: 100%;
+    padding: 12px 12px 12px 45px;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 30px;
+    color: #080505;
+    font-size: 0.95rem;
+    outline: none;
+    transition: all 0.3s ease;
+}
+
+.search-box input:focus {
+    background: rgba(255, 255, 255, 0.15);
+    border-color: #00adb5;
+    box-shadow: 0 0 15px rgba(0, 173, 181, 0.3);
+}
+
+.search-box button {
+    padding: 12px 24px;
+    background: #00adb5;
+    border: none;
+    border-radius: 30px;
+    color: #fff;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.3s ease, transform 0.2s ease;
+}
+
+.search-box button:hover {
+    background: #008c9e;
+    transform: translateY(-1px);
+}
+
+/* Bố cục lưới chính */
+.main-layout {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 30px;
+}
+
+@media (max-width: 900px) {
+    .main-layout {
+        grid-template-columns: 1fr;
+    }
+    .header {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    .search-box {
+        max-width: 100%;
+    }
+}
+
+/* Card thời tiết hiện tại (Bên trái) */
+.current-weather-card {
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0.03) 100%);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 20px;
+    padding: 30px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 380px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+}
+
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+}
+
+.card-header h2 {
+    font-size: 1.4rem;
+    font-weight: 600;
+}
+
+#current-time {
+    font-size: 0.9rem;
+    color: rgba(255, 255, 255, 0.6);
+}
+
+.weather-main {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin: 20px 0;
+}
+
+.weather-main img {
+    width: 120px;
+    height: 120px;
+    filter: drop-shadow(0 8px 8px rgba(0,0,0,0.2));
+}
+
+.temp-container {
+    font-size: 4.5rem;
+    font-weight: 700;
+    line-height: 1;
+    position: relative;
+}
+
+.temp-container .unit {
+    font-size: 2rem;
+    font-weight: 400;
+    position: absolute;
+    top: 5px;
+}
+
+.weather-desc {
+    text-align: center;
+}
+
+#weather-condition {
+    font-size: 1.2rem;
+    font-weight: 500;
+    text-transform: capitalize;
+    margin-bottom: 5px;
+}
+
+#feels-like {
+    font-size: 0.9rem;
+    color: rgba(255, 255, 255, 0.7);
+}
+
+/* Container bên phải (Thông số phụ + Dự báo giờ) */
+.details-hourly-container {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+/* Lưới các thông số phụ */
+.metrics-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+@media (max-width: 550px) {
+    .metrics-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.metric-item {
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 16px;
+    padding: 18px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    transition: transform 0.2s, background 0.2s;
+}
+
+.metric-item:hover {
+    transform: translateY(-2px);
+    background: rgba(255, 255, 255, 0.08);
+}
+
+.metric-icon {
+    font-size: 1.5rem;
+    color: #00adb5;
+    background: rgba(0, 173, 181, 0.1);
+    width: 50px;
+    height: 50px;
+    border-radius: 12px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.metric-label {
+    font-size: 0.85rem;
+    color: rgba(14, 8, 8, 0.5);
+    margin-bottom: 2px;
+}
+
+.metric-value {
+    font-size: 1.05rem;
+    font-weight: 600;
+}
+
+/* Khối dự báo theo giờ */
+.hourly-forecast-card {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 20px;
+    padding: 22px;
+}
+
+.hourly-forecast-card h3 {
+    font-size: 1.1rem;
+    font-weight: 500;
+    margin-bottom: 15px;
+    color: rgba(8, 4, 4, 0.9);
+}
+
+.hourly-list {
+    display: flex;
+    gap: 15px;
+    overflow-x: auto;
+    padding-bottom: 10px;
+}
+
+/* Tùy biến thanh cuộn của danh sách giờ */
+.hourly-list::-webkit-scrollbar {
+    height: 6px;
+}
+
+.hourly-list::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 10px;
+}
+
+.hourly-list::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 10px;
+}
+
+.hourly-list::-webkit-scrollbar-thumb:hover {
+    background: #00adb5;
+}
+
+.hourly-item {
+    flex: 0 0 90px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 14px;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.2s;
+}
+
+.hourly-item:hover {
+    background: rgba(0, 173, 181, 0.15);
+    border-color: rgba(0, 173, 181, 0.3);
+    transform: scale(1.05);
+}
+
+.hourly-time {
+    font-size: 0.85rem;
+    color: rgba(17, 5, 5, 0.6);
+}
+
+.hourly-item img {
+    width: 45px;
+    height: 45px;
+}
+
+.hourly-temp {
+    font-size: 1rem;
+    font-weight: 600;
+}
